@@ -1,0 +1,235 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ВЕКТОР — AI Studio</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+background:#151316;
+color:#fff;
+font-family:Arial,sans-serif;
+}
+header{
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:20px;
+border-bottom:1px solid #343037;
+}
+.logo{
+font-size:27px;
+font-weight:800;
+letter-spacing:2px;
+}
+.pink{color:#e83e91}
+main{
+max-width:1100px;
+margin:auto;
+padding:20px;
+}
+.hero{
+padding:40px 24px;
+border:1px solid #40323c;
+border-radius:24px;
+background:linear-gradient(135deg,#211b23,#151316);
+}
+h1{
+font-size:clamp(34px,6vw,64px);
+line-height:1.08;
+margin:15px 0;
+}
+p{
+color:#c8c0c9;
+line-height:1.6;
+}
+button{
+font:inherit;
+cursor:pointer;
+}
+.primary{
+background:#e83e91;
+color:#151316;
+border:0;
+border-radius:14px;
+padding:15px 24px;
+font-weight:bold;
+}
+h2{
+margin-top:32px;
+font-size:24px;
+}
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+gap:14px;
+}
+.tool{
+text-align:left;
+background:#211e23;
+border:1px solid #403a43;
+border-radius:18px;
+padding:22px;
+color:white;
+transition:0.2s;
+}
+.tool:hover,.tool:focus{
+border-color:#e83e91;
+}
+.symbol{
+font-size:28px;
+color:#e83e91;
+margin-bottom:12px;
+}
+.tool strong{
+display:block;
+font-size:19px;
+}
+.tool small{
+display:block;
+color:#bcb4bd;
+margin-top:8px;
+line-height:1.5;
+}
+#workspace{
+margin-top:24px;
+padding:22px;
+background:#211e23;
+border-radius:18px;
+border:1px solid #403a43;
+}
+textarea{
+width:100%;
+min-height:130px;
+background:#151316;
+border:1px solid #504653;
+border-radius:12px;
+color:white;
+padding:15px;
+font:inherit;
+resize:vertical;
+margin:12px 0;
+}
+#result{
+white-space:pre-wrap;
+overflow-wrap:anywhere;
+line-height:1.6;
+}
+footer{
+padding:30px 20px;
+color:#aaa1ac;
+text-align:center;
+}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">ВЕКТОР<span class="pink">.</span></div>
+<span class="pink">AI STUDIO</span>
+</header>
+
+<main>
+<section class="hero">
+<div class="pink">ВАШ ЦИФРОВОЙ ПОМОЩНИК</div>
+<h1>Твои идеи.<br>
+<span class="pink">Новые возможности.</span></h1>
+<p>Инструменты для творчества,
+работы и малого бизнеса.</p>
+<button class="primary" onclick="document.getElementById('tools').scrollIntoView({behavior:'smooth'})">
+Начать работу →
+</button>
+</section>
+
+<section id="tools">
+<h2>Выбери инструмент</h2>
+<div class="grid" id="cards"></div>
+</section>
+
+<section id="workspace" hidden>
+<h2 id="toolTitle"></h2>
+<p>Опиши свою задачу:</p>
+<textarea id="task" placeholder="Например: продаю велосипед, состояние хорошее..."></textarea>
+<button class="primary" onclick="generate()">Создать черновик</button>
+<p id="error" role="status"></p>
+<div id="output" hidden>
+<h3>Твой результат</h3>
+<textarea id="result"></textarea>
+<button class="primary" onclick="copyResult()">Копировать</button>
+<p id="copyStatus" role="status"></p>
+</div>
+</section>
+</main>
+
+<footer>ВЕКТОР · AI STUDIO</footer>
+
+<script>
+const tools=[
+["✎","Создание текстов","Черновики текстов","Текст"],
+["▶","Сценарии видео","Идеи для коротких роликов","Сценарий"],
+["▤","Объявления","Тексты для продажи вещей","Объявление"],
+["◇","Описание товаров","Карточки товаров","Описание"],
+["◉","Реклама","Рекламные тексты","Реклама"],
+["♡","Социальные сети","Публикации для аудитории","Публикация"]
+];
+
+let selected=0;
+const cards=document.getElementById("cards");
+const workspace=document.getElementById("workspace");
+const task=document.getElementById("task");
+const result=document.getElementById("result");
+
+tools.forEach((t,i)=>{
+const b=document.createElement("button");
+b.className="tool";
+b.innerHTML=`<div class="symbol">${t[0]}</div>
+<strong>${t[1]}</strong><small>${t[2]}</small>`;
+b.onclick=()=>{
+selected=i;
+document.getElementById("toolTitle").textContent=t[1];
+workspace.hidden=false;
+document.getElementById("output").hidden=true;
+document.getElementById("error").textContent="";
+workspace.scrollIntoView({behavior:"smooth"});
+};
+cards.appendChild(b);
+});
+
+function generate(){
+const s=task.value.trim();
+const error=document.getElementById("error");
+if(!s){
+error.textContent="Сначала опиши задачу.";
+return;
+}
+error.textContent="";
+const drafts=[
+`Черновик текста\n\n${s}\n\nДополните текст подробностями.`,
+`Сценарий видео\n\nТема: ${s}\n\n1. Начало: заинтересуйте зрителя.\n2. Основная часть: раскройте тему.\n3. Финал: подведите итог.`,
+`Объявление\n\n${s}\n\nПодробности: уточните состояние, цену и способ связи.`,
+`Описание товара\n\n${s}\n\nХарактеристики: добавьте параметры.\nПреимущества: укажите особенности.`,
+`Рекламный текст\n\n${s}\n\nУкажите главное преимущество и способ заказа.`,
+`Публикация\n\n${s}\n\nРасскажите подробнее и задайте вопрос аудитории.`
+];
+result.value=drafts[selected];
+document.getElementById("output").hidden=false;
+document.getElementById("copyStatus").textContent="";
+}
+
+async function copyResult(){
+try{
+await navigator.clipboard.writeText(result.value);
+document.getElementById("copyStatus").textContent="Скопировано.";
+}catch(e){
+result.focus();
+result.select();
+document.getElementById("copyStatus").textContent="Выдели текст и скопируй его.";
+}
+}
+</script>
+</body>
+</html>
