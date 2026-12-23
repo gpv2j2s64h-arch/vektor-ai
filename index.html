@@ -1,10 +1,14 @@
 
 <!DOCTYPE html>
 <html lang="ru">
-<head><meta name="yandex-verification" content="cd93dd15e770ee7e" />
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="yandex-verification" content="cd93dd15e770ee7e">
+<meta name="description" content="ВЕКТОР — бесплатная AI-платформа для создания текстов, статей, рекламы, контента и описаний товаров.">
+<meta name="theme-color" content="#111014">
 <title>ВЕКТОР — AI Studio</title>
+
 <style>
 :root{
   --bg:#111014;
@@ -15,13 +19,16 @@
   --muted:#aaa4b0;
   --border:#302b35;
 }
+
 *{box-sizing:border-box}
+
 body{
   margin:0;
   background:var(--bg);
   color:var(--white);
   font-family:Arial,sans-serif;
 }
+
 header{
   padding:20px 6%;
   display:flex;
@@ -29,24 +36,47 @@ header{
   justify-content:space-between;
   border-bottom:1px solid var(--border);
 }
+
 .logo{
   font-size:25px;
   font-weight:800;
   letter-spacing:3px;
 }
+
 .logo span{color:var(--pink)}
 .header-note{color:var(--muted);font-size:12px}
-main{max-width:1100px;margin:auto;padding:38px 20px}
+
+main{
+  max-width:1100px;
+  margin:auto;
+  padding:38px 20px;
+}
+
 .hero{text-align:center;margin:15px 0 35px}
-.hero h1{font-size:clamp(30px,6vw,48px);margin:0 0 12px}
+
+.hero h1{
+  font-size:clamp(30px,6vw,48px);
+  margin:0 0 12px;
+}
+
 .hero h1 span{color:var(--pink)}
-.hero p{color:var(--muted);line-height:1.6}
-.section-title{font-size:21px;margin:35px 0 16px}
+
+.hero p{
+  color:var(--muted);
+  line-height:1.6;
+}
+
+.section-title{
+  font-size:21px;
+  margin:35px 0 16px;
+}
+
 .categories{
   display:grid;
   grid-template-columns:repeat(4,1fr);
   gap:12px;
 }
+
 .category{
   background:var(--panel);
   border:1px solid var(--border);
@@ -58,16 +88,28 @@ main{max-width:1100px;margin:auto;padding:38px 20px}
   min-height:125px;
   transition:.2s;
 }
+
 .category:hover,.category.active{
   border-color:var(--pink);
   background:#251b25;
 }
+
 .category .symbol{
   font-size:25px;
   margin-bottom:13px;
 }
-.category strong{display:block;font-size:15px;margin-bottom:7px}
-.category small{color:var(--muted);line-height:1.4}
+
+.category strong{
+  display:block;
+  font-size:15px;
+  margin-bottom:7px;
+}
+
+.category small{
+  color:var(--muted);
+  line-height:1.4;
+}
+
 .workspace{
   background:var(--panel);
   border:1px solid var(--border);
@@ -75,13 +117,19 @@ main{max-width:1100px;margin:auto;padding:38px 20px}
   padding:24px;
   margin-top:20px;
 }
-.workspace h2{margin:0 0 20px;font-size:22px}
+
+.workspace h2{
+  margin:0 0 20px;
+  font-size:22px;
+}
+
 label{
   display:block;
   color:#e7e1e9;
   font-size:14px;
   margin:17px 0 8px;
 }
+
 select,textarea,input{
   width:100%;
   background:var(--bg);
@@ -92,17 +140,25 @@ select,textarea,input{
   font-size:15px;
   outline:none;
 }
-select:focus,textarea:focus,input:focus{border-color:var(--pink)}
-textarea{min-height:125px;resize:vertical;line-height:1.5}
+
+select:focus,textarea:focus,input:focus{
+  border-color:var(--pink);
+}
+
+textarea{
+  min-height:125px;
+  resize:vertical;
+  line-height:1.5;
+}
+
 .grid-settings{
   display:grid;
   grid-template-columns:repeat(2,1fr);
   gap:15px;
 }
-button{
-  font-size:15px;
-  font-weight:600;
-}
+
+button{font-size:15px;font-weight:600}
+
 .generate{
   width:100%;
   margin-top:22px;
@@ -113,7 +169,12 @@ button{
   border-radius:11px;
   cursor:pointer;
 }
-.generate:disabled{opacity:.6;cursor:wait}
+
+.generate:disabled{
+  opacity:.6;
+  cursor:wait;
+}
+
 .result-box{
   display:none;
   margin-top:22px;
@@ -122,9 +183,23 @@ button{
   padding:20px;
   border-radius:13px;
 }
+
 .result-box h3{margin-top:0}
-.result-text{white-space:pre-wrap;line-height:1.7;color:#eee}
-.actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+
+.result-text{
+  white-space:pre-wrap;
+  line-height:1.7;
+  color:#eee;
+  overflow-wrap:anywhere;
+}
+
+.actions{
+  display:flex;
+  gap:10px;
+  margin-top:18px;
+  flex-wrap:wrap;
+}
+
 .secondary{
   padding:12px 16px;
   background:var(--panel2);
@@ -133,8 +208,17 @@ button{
   border-radius:9px;
   cursor:pointer;
 }
-.status{color:var(--muted);font-size:13px;margin-top:12px}
+
+.secondary:hover{border-color:var(--pink)}
+
+.status{
+  color:var(--muted);
+  font-size:13px;
+  margin-top:12px;
+}
+
 .history{margin-top:35px}
+
 .history-item{
   padding:13px;
   margin-top:9px;
@@ -144,7 +228,31 @@ button{
   cursor:pointer;
   color:#eee;
 }
-.history-item small{display:block;color:var(--muted);margin-top:5px}
+
+.history-item small{
+  display:block;
+  color:var(--muted);
+  margin-top:5px;
+}
+
+/* РЕКЛАМНЫЕ МЕСТА */
+
+.ad-slot{
+  display:none;
+  width:100%;
+  min-height:100px;
+  margin:25px auto;
+  padding:15px;
+  text-align:center;
+  background:var(--panel);
+  border:1px dashed var(--border);
+  border-radius:12px;
+  color:var(--muted);
+  font-size:12px;
+}
+
+.ad-slot.active{display:block}
+
 footer{
   text-align:center;
   color:var(--muted);
@@ -152,7 +260,14 @@ footer{
   font-size:12px;
   border-top:1px solid var(--border);
   margin-top:50px;
+  line-height:1.8;
 }
+
+footer a{
+  color:var(--pink);
+  text-decoration:none;
+}
+
 @media(max-width:700px){
   .categories{grid-template-columns:repeat(2,1fr)}
   .category{min-height:115px}
@@ -163,6 +278,7 @@ footer{
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -171,38 +287,52 @@ footer{
 </header>
 
 <main>
+
   <section class="hero">
     <h1>Создавай больше.<br><span>Делай быстрее.</span></h1>
-    <p>Твоя интеллектуальная студия для контента,<br>
-    маркетплейсов, бизнеса и социальных сетей.</p>
+    <p>
+      Твоя интеллектуальная студия для контента,<br>
+      маркетплейсов, бизнеса и социальных сетей.
+    </p>
   </section>
+
+  <!-- РЕКЛАМА №1: НАД ГЕНЕРАТОРОМ -->
+  <div class="ad-slot" id="adTop" aria-label="Рекламный блок">
+    Рекламное место
+  </div>
 
   <h2 class="section-title">Выбери направление</h2>
 
   <div class="categories">
+
     <button class="category active" data-category="content">
       <div class="symbol">✦</div>
       <strong>Контент-студия</strong>
       <small>Статьи, идеи, сценарии и тексты</small>
     </button>
+
     <button class="category" data-category="market">
       <div class="symbol">◇</div>
       <strong>Маркетплейсы</strong>
       <small>Карточки товаров и описания</small>
     </button>
+
     <button class="category" data-category="business">
       <div class="symbol">↗</div>
       <strong>Бизнес и реклама</strong>
       <small>Объявления и предложения</small>
     </button>
+
     <button class="category" data-category="social">
       <div class="symbol">◎</div>
       <strong>Социальные сети</strong>
       <small>Публикации и контент-планы</small>
     </button>
+
   </div>
 
   <section class="workspace">
+
     <h2 id="workspaceTitle">Контент-студия</h2>
 
     <label for="tool">Что будем создавать?</label>
@@ -212,6 +342,7 @@ footer{
     <textarea id="task" placeholder="Например: создай интересную статью о путешествиях по России..."></textarea>
 
     <div class="grid-settings">
+
       <div>
         <label for="style">Стиль текста</label>
         <select id="style">
@@ -223,6 +354,7 @@ footer{
           <option>Простой и понятный</option>
         </select>
       </div>
+
       <div>
         <label for="length">Объём</label>
         <select id="length">
@@ -231,6 +363,7 @@ footer{
           <option>Подробный</option>
         </select>
       </div>
+
     </div>
 
     <label for="audience">Для кого создаём?</label>
@@ -240,32 +373,75 @@ footer{
     <textarea id="extra" style="min-height:75px" placeholder="Укажи важные детали, ключевые слова или пожелания..."></textarea>
 
     <button class="generate" id="generate">✦ Создать с помощью ИИ</button>
-    <div class="status" id="status"></div>
+
+    <div class="status" id="status" role="status" aria-live="polite"></div>
 
     <div class="result-box" id="resultBox">
       <h3>Твой результат</h3>
+
       <div class="result-text" id="resultText"></div>
+
       <div class="actions">
         <button class="secondary" id="copy">Копировать текст</button>
         <button class="secondary" id="again">Создать ещё раз</button>
       </div>
     </div>
+
   </section>
 
+  <!-- РЕКЛАМА №2: ПОСЛЕ РЕЗУЛЬТАТА -->
+  <div class="ad-slot" id="adBottom" aria-label="Рекламный блок">
+    Рекламное место
+  </div>
+
   <section class="history">
+
     <h2 class="section-title">История созданного</h2>
+
     <div id="historyList"></div>
-    <button class="secondary" id="clearHistory" style="margin-top:14px">Очистить историю</button>
+
+    <button class="secondary" id="clearHistory" style="margin-top:14px">
+      Очистить историю
+    </button>
+
   </section>
+
 </main>
 
 <footer>
   ВЕКТОР — интеллектуальная студия для создания контента.<br>
   Результаты ИИ являются черновиками: проверяйте факты перед публикацией.
+  <br>
+  <a href="mailto:support@vektor.example">Поддержка</a>
 </footer>
 
 <script>
+/*
+  АДРЕС СУЩЕСТВУЮЩЕГО CLOUDFLARE WORKER.
+  НЕ МЕНЯТЬ БЕЗ НЕОБХОДИМОСТИ.
+*/
+
 const API_URL = "https://morning-union-4ec1.r6wz46hwnp-369.workers.dev/";
+
+/*
+  НАСТРОЙКИ РЕКЛАМЫ.
+
+  Пока рекламная сеть не подключена, оставляем false.
+  После подключения рекламной сети можно включить true
+  и вставить её официальный код в рекламные блоки.
+*/
+
+const AD_CONFIG = {
+  enabled: false
+};
+
+function configureAds(){
+  const adBlocks = document.querySelectorAll(".ad-slot");
+
+  adBlocks.forEach(block => {
+    block.classList.toggle("active", AD_CONFIG.enabled);
+  });
+}
 
 const categories = {
   content: {
@@ -279,6 +455,7 @@ const categories = {
       "Создать заголовки"
     ]
   },
+
   market: {
     title: "Маркетплейсы",
     tools: [
@@ -290,6 +467,7 @@ const categories = {
       "Ответ на отзыв"
     ]
   },
+
   business: {
     title: "Бизнес и реклама",
     tools: [
@@ -301,6 +479,7 @@ const categories = {
       "Продающий текст"
     ]
   },
+
   social: {
     title: "Социальные сети",
     tools: [
@@ -325,7 +504,7 @@ const resultBox = document.getElementById("resultBox");
 const resultText = document.getElementById("resultText");
 const generateButton = document.getElementById("generate");
 
-function selectCategory(category) {
+function selectCategory(category){
   currentCategory = category;
   const data = categories[category];
 
@@ -354,15 +533,19 @@ categoryButtons.forEach(button => {
   });
 });
 
-function getHistory() {
-  try {
-    return JSON.parse(localStorage.getItem("vektorHistory") || "[]");
-  } catch {
+function getHistory(){
+  try{
+    const history = JSON.parse(
+      localStorage.getItem("vektorHistory") || "[]"
+    );
+
+    return Array.isArray(history) ? history : [];
+  }catch{
     return [];
   }
 }
 
-function saveHistory(prompt, result, tool) {
+function saveHistory(prompt, result, tool){
   const history = getHistory();
 
   history.unshift({
@@ -372,27 +555,31 @@ function saveHistory(prompt, result, tool) {
     date: new Date().toLocaleString("ru-RU")
   });
 
-  localStorage.setItem(
-    "vektorHistory",
-    JSON.stringify(history.slice(0, 20))
-  );
-
-  renderHistory();
+  try{
+    localStorage.setItem(
+      "vektorHistory",
+      JSON.stringify(history.slice(0,20))
+    );
+    renderHistory();
+  }catch{
+    statusBox.textContent =
+      "Результат создан, но историю не удалось сохранить.";
+  }
 }
 
-function renderHistory() {
+function renderHistory(){
   const list = document.getElementById("historyList");
   const history = getHistory();
 
   list.innerHTML = "";
 
-  if (!history.length) {
+  if(!history.length){
     list.textContent = "Здесь появятся твои созданные материалы.";
     list.style.color = "#aaa4b0";
     return;
   }
 
-  history.forEach((item, index) => {
+  history.forEach(item => {
     const element = document.createElement("div");
     element.className = "history-item";
 
@@ -402,16 +589,17 @@ function renderHistory() {
     const date = document.createElement("small");
     date.textContent = item.date || "";
 
-    element.append(title, date);
+    element.append(title,date);
 
     element.addEventListener("click", () => {
-      resultText.textContent = item.result;
+      resultText.textContent = item.result || "";
       resultBox.style.display = "block";
       statusBox.textContent = "Открыт сохранённый результат.";
-      lastPrompt = item.prompt;
-      window.scrollTo({
-        top: resultBox.offsetTop - 100,
-        behavior: "smooth"
+      lastPrompt = item.prompt || "";
+
+      resultBox.scrollIntoView({
+        behavior:"smooth",
+        block:"start"
       });
     });
 
@@ -419,10 +607,10 @@ function renderHistory() {
   });
 }
 
-async function generateText() {
+async function generateText(){
   const task = taskInput.value.trim();
 
-  if (!task) {
+  if(!task){
     statusBox.textContent = "Сначала опиши свою задачу.";
     taskInput.focus();
     return;
@@ -452,79 +640,112 @@ async function generateText() {
 Если информации недостаточно, обозначь, что нужно уточнить.
 `.trim();
 
-  if (prompt.length > 3000) {
-    statusBox.textContent = "Слишком много текста. Сократи описание задачи.";
+  if(prompt.length > 3000){
+    statusBox.textContent =
+      "Слишком много текста. Сократи описание задачи.";
     return;
   }
 
   lastPrompt = prompt;
+
   generateButton.disabled = true;
   generateButton.textContent = "Создаём...";
-  statusBox.textContent = "ИИ готовит результат. Пожалуйста, подожди.";
+  statusBox.textContent =
+    "ИИ готовит результат. Пожалуйста, подожди.";
+
   resultBox.style.display = "none";
 
-  try {
-    const response = await fetch(API_URL, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
+  try{
+    const response = await fetch(API_URL,{
+      method:"POST",
+      headers:{
+        "Content-Type":"application/json"
       },
-      body: JSON.stringify({ prompt })
+      body:JSON.stringify({prompt})
     });
 
-    const data = await response.json();
+    let data;
 
-    if (!response.ok) {
-      throw new Error(data.error || "Ошибка обработки запроса.");
+    try{
+      data = await response.json();
+    }catch{
+      throw new Error("Сервер вернул некорректный ответ.");
     }
 
-    if (!data.result) {
-      throw new Error("ИИ не вернул результат. Попробуй ещё раз.");
+    if(!response.ok){
+      throw new Error(
+        data.error || "Ошибка обработки запроса."
+      );
+    }
+
+    if(!data.result){
+      throw new Error(
+        "ИИ не вернул результат. Попробуй ещё раз."
+      );
     }
 
     resultText.textContent = data.result;
     resultBox.style.display = "block";
+
     statusBox.textContent = "Готово! Результат создан.";
-    saveHistory(prompt, data.result, tool);
+
+    saveHistory(prompt,data.result,tool);
 
     resultBox.scrollIntoView({
-      behavior: "smooth",
-      block: "start"
+      behavior:"smooth",
+      block:"start"
     });
 
-  } catch (error) {
-    statusBox.textContent = error.message ||
+  }catch(error){
+    statusBox.textContent =
+      error.message ||
       "Не удалось связаться с ИИ. Попробуй ещё раз.";
-  } finally {
+
+  }finally{
     generateButton.disabled = false;
     generateButton.textContent = "✦ Создать с помощью ИИ";
   }
 }
 
-generateButton.addEventListener("click", generateText);
+generateButton.addEventListener("click",generateText);
 
-document.getElementById("again").addEventListener("click", generateText);
+document.getElementById("again").addEventListener(
+  "click",
+  generateText
+);
 
-document.getElementById("copy").addEventListener("click", async () => {
-  try {
-    await navigator.clipboard.writeText(resultText.textContent);
-    statusBox.textContent = "Текст скопирован.";
-  } catch {
-    statusBox.textContent = "Не удалось скопировать. Выдели текст вручную.";
+document.getElementById("copy").addEventListener(
+  "click",
+  async () => {
+    try{
+      await navigator.clipboard.writeText(
+        resultText.textContent
+      );
+
+      statusBox.textContent = "Текст скопирован.";
+
+    }catch{
+      statusBox.textContent =
+        "Не удалось скопировать. Выдели текст вручную.";
+    }
   }
-});
+);
 
-document.getElementById("clearHistory").addEventListener("click", () => {
-  if (confirm("Очистить всю историю на этом устройстве?")) {
-    localStorage.removeItem("vektorHistory");
-    renderHistory();
+document.getElementById("clearHistory").addEventListener(
+  "click",
+  () => {
+    if(confirm("Очистить всю историю на этом устройстве?")){
+      localStorage.removeItem("vektorHistory");
+      renderHistory();
+    }
   }
-});
+);
 
 selectCategory("content");
 renderHistory();
+configureAds();
+
 </script>
 
 </body>
 </html>
-
